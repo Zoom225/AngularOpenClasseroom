@@ -1,0 +1,23 @@
+<!-- Conteneur principal de la carte FaceSnap -->
+<div class="face-snap-card">
+  <!-- Titre du FaceSnap : utilisation de la string interpolation {{ }} pour afficher la propriété -->
+  <h2>{{ faceSnap.title }}</h2>
+  
+  <!-- Image du FaceSnap : utilisation du property binding [src] pour lier l'URL de l'image -->
+  <!-- Les classes Tailwind w-1/8 et mx-auto réduisent et centrent l'image -->
+  <img [src]="faceSnap.imageUrl" [alt]="faceSnap.title" class="w-1/8 mx-auto">
+  
+  <!-- Description du FaceSnap -->
+  <p>{{ faceSnap.description }}</p>
+  
+  <!-- Date de création du FaceSnap -->
+  <p>FaceSnap créée le {{ faceSnap.createdAt }}</p>
+  
+  <!-- Nombre de snaps avec emoji : affiche le nombre de snaps reçus -->
+  <p>🍌{{ faceSnap.snaps }}</p>
+  
+  <!-- Bouton pour snap/unSnap : 
+       - (click) est l'event binding qui appelle la méthode onSnap() au clic
+       - Le texte du bouton est dynamique grâce à la string interpolation {{ snapButtonText }} -->
+  <button (click)="onSnap()">{{ snapButtonText }}</button>
+</div>
