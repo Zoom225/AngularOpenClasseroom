@@ -1,0 +1,19 @@
+/* Animation pour le titre défilant */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.scrolling-title {
+  display: flex;
+  animation: scroll 20s linear infinite;
+}
+
+.scrolling-title:hover {
+  animation-play-state: paused;
+}
+

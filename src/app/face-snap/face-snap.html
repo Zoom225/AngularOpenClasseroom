@@ -1,23 +1,44 @@
-<!-- Conteneur principal de la carte FaceSnap -->
-<div class="face-snap-card">
-  <!-- Titre du FaceSnap : utilisation de la string interpolation {{ }} pour afficher la propriété -->
-  <h2>{{ faceSnap.title }}</h2>
+<!-- Conteneur principal de la carte FaceSnap avec styles Tailwind modernes -->
+<!-- h-full pour que toutes les cartes aient la même hauteur dans la grille -->
+<div class="face-snap-card bg-blue-500 rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl h-full flex flex-col">
+  <!-- En-tête de la carte avec padding -->
+  <div class="p-6 pb-4">
+    <!-- Titre du FaceSnap : utilisation de la string interpolation {{ }} pour afficher la propriété -->
+    <h2 class="text-3xl font-bold text-gray-800 mb-2">{{ faceSnap.title }}</h2>
+    
+    <!-- Date de création du FaceSnap avec style discret -->
+    <p class="text-sm text-gray-500 mb-4">FaceSnap créée le {{ faceSnap.createdAt | date: 'd MMMM yyyy' }}</p>
+  </div>
   
   <!-- Image du FaceSnap : utilisation du property binding [src] pour lier l'URL de l'image -->
-  <!-- Les classes Tailwind w-1/8 et mx-auto réduisent et centrent l'image -->
-  <img [src]="faceSnap.imageUrl" [alt]="faceSnap.title" class="w-1/8 mx-auto">
+  <!-- Les classes Tailwind permettent à l'image d'avoir une hauteur fixe pour uniformiser toutes les cartes -->
+  <div class="w-full overflow-hidden flex-shrink-0">
+    <img [src]="faceSnap.imageUrl" [alt]="faceSnap.title" class="w-full h-64 object-cover transition-transform duration-300 hover:scale-105">
+  </div>
   
-  <!-- Description du FaceSnap -->
-  <p>{{ faceSnap.description }}</p>
-  
-  <!-- Date de création du FaceSnap -->
-  <p>FaceSnap créée le {{ faceSnap.createdAt }}</p>
-  
-  <!-- Nombre de snaps avec emoji : affiche le nombre de snaps reçus -->
-  <p>🍌{{ faceSnap.snaps }}</p>
-  
-  <!-- Bouton pour snap/unSnap : 
-       - (click) est l'event binding qui appelle la méthode onSnap() au clic
-       - Le texte du bouton est dynamique grâce à la string interpolation {{ snapButtonText }} -->
-  <button (click)="onSnap()">{{ snapButtonText }}</button>
+  <!-- Corps de la carte avec padding - flex-grow pour occuper l'espace restant -->
+  <div class="p-6 pt-4 flex-grow flex flex-col">
+    <!-- Description du FaceSnap -->
+    <p class="text-gray-700 text-base mb-4 leading-relaxed flex-grow">{{ faceSnap.description }}</p>
+    
+    <!-- Section avec le nombre de snaps et le bouton -->
+    <div class="flex items-center justify-between pt-4 border-t border-gray-200 mt-auto">
+      <!-- Nombre de snaps avec emoji : affiche le nombre de snaps reçus -->
+      <div class="flex items-center gap-2">
+        <span class="text-2xl">🍌</span>
+        <span class="text-lg font-semibold text-gray-800">{{ faceSnap.snaps }}</span>
+      </div>
+      
+      <!-- Bouton pour snap/unSnap : 
+           - (click) est l'event binding qui appelle la méthode onSnap() au clic
+           - Le texte du bouton est dynamique grâce à la string interpolation {{ snapButtonText }}
+           - Styles modernes avec effets hover et transition -->
+      <button 
+        (click)="onSnap()" 
+        class="px-6 py-2 bg-blue-500 hover:bg-blue-600 text-white font-medium rounded-lg shadow-md hover:shadow-lg transition-all duration-200 transform hover:scale-105 active:scale-95">
+        {{ snapButtonText }}
+      </button>
+    </div>
+  </div>
 </div>
+  

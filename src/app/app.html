@@ -1,7 +1,42 @@
 <!-- Conteneur principal avec classes Tailwind pour le style responsive -->
 <div class="min-h-screen bg-gray-50 py-4 sm:py-8">
-  <!-- Utilisation du composant FaceSnapComponent 
-       [faceSnap] est le property binding qui passe la propriété mySnap 
-       du composant App au composant enfant FaceSnapComponent via @Input() -->
-  <app-face-snap [faceSnap]="mySnap"></app-face-snap>
+  <!-- Titre défilant en haut avec animation -->
+  <div class="overflow-hidden bg-gradient-to-r from-purple-600 to-blue-600 py-4 mb-8 shadow-lg">
+    <div class="scrolling-title">
+      <span class="text-white text-2xl md:text-3xl font-bold whitespace-nowrap inline-block">
+        <span class="text-purple-200">Kangoute Azoumanan</span>
+        <span class="mx-4">•</span>
+        <span class="text-blue-200">Formation Angular</span>
+        <span class="mx-4">•</span>
+        <span class="text-purple-200">EPHEC</span>
+        <span class="mx-4">•</span>
+        <span class="text-blue-200">Woluwe</span>
+        <span class="mx-4">•</span>
+        <span class="text-purple-200">Kangoute Azoumanan</span>
+        <span class="mx-4">•</span>
+        <span class="text-blue-200">Formation Angular</span>
+        <span class="mx-4">•</span>
+        <span class="text-purple-200">EPHEC</span>
+        <span class="mx-4">•</span>
+        <span class="text-blue-200">Woluwe</span>
+      </span>
+    </div>
+  </div>
+  
+  <div class="container mx-auto px-4">
+    <!-- Grille responsive pour aligner les FaceSnaps avec espacement
+         - 1 colonne sur mobile
+         - 2 colonnes sur tablette (md)
+         - 3 colonnes sur desktop (lg)
+         - gap-6 ajoute de l'espace entre les cartes -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Utilisation de *ngFor pour rendre dynamiquement tous les FaceSnaps
+           [faceSnap] est le property binding qui passe chaque FaceSnap 
+           du tableau au composant enfant FaceSnapComponent via @Input() -->
+      <app-face-snap 
+        *ngFor="let faceSnap of faceSnaps" 
+        [faceSnap]="faceSnap">
+      </app-face-snap>
+    </div>
+  </div>
 </div>
